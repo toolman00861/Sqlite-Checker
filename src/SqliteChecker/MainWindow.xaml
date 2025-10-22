@@ -1,12 +1,54 @@
-﻿<Window x:Class="SqliteChecker.MainWindow"
+<Window x:Class="SqliteChecker.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:SqliteChecker"
+        xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="SQLite Checker"
+        Height="600" Width="1000"
+        Style="{StaticResource MaterialDesignWindow}">
+    <DockPanel>
+        <!-- 顶部工具栏 -->
+        <ToolBar DockPanel.Dock="Top" md:ElevationAssist.Elevation="Dp2" Background="{DynamicResource MaterialDesignPaper}">
+            <Button Command="{Binding OpenDatabaseAsyncCommand}" Style="{DynamicResource MaterialDesignRaisedButton}">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <md:PackIcon Kind="DatabasePlus" Width="20" Height="20" Margin="0,0,6,0" />
+                    <TextBlock Text="打开数据库" />
+                </StackPanel>
+            </Button>
+            <Separator />
+            <TextBlock Text="路径:" VerticalAlignment="Center" Margin="8,0"/>
+            <TextBlock Text="{Binding DatabasePath}" VerticalAlignment="Center" Foreground="Gray"/>
+            <Separator />
+            <TextBlock Text="状态:" VerticalAlignment="Center" Margin="8,0"/>
+            <Border Padding="6,2" CornerRadius="4" Background="{Binding IsConnected, Converter={StaticResource BooleanToBrushConverter}}">
+                <TextBlock Text="{Binding IsConnected, Converter={StaticResource BooleanToStatusConverter}}" />
+            </Border>
+        </ToolBar>
 
-    </Grid>
+        <!-- 主区域布局：左侧表列表，右侧占位 -->
+        <Grid Background="{DynamicResource MaterialDesignPaper}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="280" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- 表列表卡片 -->
+            <md:Card Grid.Column="0" Margin="12" md:ElevationAssist.Elevation="Dp2">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="表" FontWeight="Bold" Margin="12"/>
+                    <ListBox ItemsSource="{Binding Tables}" DisplayMemberPath="Name" Margin="12" BorderThickness="0" />
+                </DockPanel>
+            </md:Card>
+
+            <!-- 右侧内容占位卡片 -->
+            <md:Card Grid.Column="1" Margin="12" md:ElevationAssist.Elevation="Dp2">
+                <Grid>
+                    <TextBlock Text="选择左侧表以查看数据（待实现）" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="Gray"/>
+                </Grid>
+            </md:Card>
+        </Grid>
+    </DockPanel>
 </Window>
