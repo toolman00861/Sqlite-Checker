@@ -1,0 +1,69 @@
+# ------------------------------
+# .NET / WPF / Visual Studio
+# ------------------------------
+
+# Build outputs
+bin/
+obj/
+[Bb]uild/
+[Ll]ogs/
+*.log
+
+# Visual Studio files
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Rider / JetBrains
+.idea/
+*.sln.iml
+*.DotSettings.user
+
+# VS Code
+.vscode/
+
+# Dotnet / NuGet
+artifacts/
+project.lock.json
+project.fragment.lock.json
+packages/
+*.nupkg
+*.snupkg
+.nuget/
+
+# Test results
+TestResult*/
+*.coverage
+*.opencover
+*.nunit.xml
+*.trx
+
+# Publish profiles & outputs
+**/Properties/PublishProfiles/*
+publish/
+
+# Cache / temp
+*.cache
+*.tmp
+*.temp
+[Tt]emp/
+
+# PDB & debug
+*.pdb
+*.mdb
+*.pidb
+
+# SQLite related (keep .db tracked; ignore temp files)
+*.db-wal
+*.db-shm
+
+# OS generated
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Others
+*.bak
+*.svclog
